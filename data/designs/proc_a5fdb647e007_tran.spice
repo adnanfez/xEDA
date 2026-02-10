@@ -1,0 +1,27 @@
+* Transient Analysis for proc_a5fdb647e007_test_vco_sep
+* Process ID: proc_a5fdb647e007
+* Purpose: Time-domain response to load step and settling
+.title Transient Analysis
+
+.include /opt/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice
+
+* Design Parameters
+.param kvco=20000000.0
+.param iref=1e-05
+
+* Power Supplies
+VDD vdd 0 DC 1.8
+VIN vin 0 DC 1.0
+
+* Pulse Load (for transient response)
+RLoad vout 0 PULSE(100k 20k 1us 1ns 1ns 4us 8us)
+* Equivalent current source: 0mA (100k) -> 90mA (20k) at t=1us
+
+* Circuit Stub (user provides actual netlist)
+M1 vout vin vdd vdd sky130_fd_pr__pfet_01v8 W=10u L=1u
+M2 vout vin 0 0 sky130_fd_pr__nfet_01v8 W=5u L=1u
+
+* Analysis: Transient 0-10us with 10ns resolution
+.tran 0 10us 0 10ns
+.print tran v(vout) v(vdd) v(vin) i(VDD)
+.end

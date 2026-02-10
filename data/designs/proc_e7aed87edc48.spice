@@ -1,0 +1,9 @@
+* Generated netlist for proc_e7aed87edc48
+* Source: data/designs/uploads/proc_e7aed87edc48_test_circuit_v3.py
+.include /opt/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice
+* Parameters:
+* wm = 5.0
+* lm = 0.5
+* iref = 2e-05
+.op
+.end

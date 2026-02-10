@@ -1,0 +1,29 @@
+* AC Small-Signal Analysis for proc_72190f72125a_test_ldo_v2
+* Process ID: proc_72190f72125a
+* Purpose: Frequency response from established DC bias point
+.title AC Analysis
+
+.include /opt/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice
+
+* Design Parameters
+.param w_pass=500.0
+.param l_pass=0.5
+.param c_load_pf=100.0
+.param r1=10000.0
+.param r2=5000.0
+
+* Power Supplies (DC bias + AC sweep)
+VDD vdd 0 DC 1.8
+VIN vin 0 DC 1.0 AC 0.01
+
+* DC Load
+RLoad vout 0 100k
+
+* Circuit Stub (user provides actual netlist)
+M1 vout vin vdd vdd sky130_fd_pr__pfet_01v8 W=10u L=1u
+M2 vout vin 0 0 sky130_fd_pr__nfet_01v8 W=5u L=1u
+
+* Analysis: Frequency sweep from 100Hz to 100MHz
+.ac dec 50 100Hz 100MHz
+.print ac vdb(vout) vp(vout) cph(vout)
+.end

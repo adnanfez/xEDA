@@ -1,0 +1,25 @@
+* DC Operating Point Analysis for proc_da9328fd8c84_sky130_current_mirror
+* Process ID: proc_da9328fd8c84
+* Purpose: Establish true DC bias point before AC/transient
+.title DC Operating Point
+
+.include /opt/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice
+
+* Design Parameters
+
+* DC Power Supplies
+VDD vdd 0 DC 1.8
+VIN vin 0 DC 1.0
+
+* DC Load (Resistive for Quiescent Point)
+RLoad vout 0 100k
+
+* Circuit Stub (user provides actual netlist)
+* Replace with actual circuit implementation
+M1 vout vin vdd vdd sky130_fd_pr__pfet_01v8 W=10u L=1u
+M2 vout vin 0 0 sky130_fd_pr__nfet_01v8 W=5u L=1u
+
+* Analysis
+.op
+.print dc v(vdd) v(vout) v(vin) i(VDD)
+.end

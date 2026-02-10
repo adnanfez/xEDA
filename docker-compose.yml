@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: xeda-web
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./work:/work
+      - ./pdk:/pdk:ro
+    environment:
+      - WORK_DIR=/work
+      - PDK_DIR=/pdk
+    restart: unless-stopped

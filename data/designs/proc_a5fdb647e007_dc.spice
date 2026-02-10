@@ -1,0 +1,27 @@
+* DC Operating Point Analysis for proc_a5fdb647e007_test_vco_sep
+* Process ID: proc_a5fdb647e007
+* Purpose: Establish true DC bias point before AC/transient
+.title DC Operating Point
+
+.include /opt/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice
+
+* Design Parameters
+.param kvco=20000000.0
+.param iref=1e-05
+
+* DC Power Supplies
+VDD vdd 0 DC 1.8
+VIN vin 0 DC 1.0
+
+* DC Load (Resistive for Quiescent Point)
+RLoad vout 0 100k
+
+* Circuit Stub (user provides actual netlist)
+* Replace with actual circuit implementation
+M1 vout vin vdd vdd sky130_fd_pr__pfet_01v8 W=10u L=1u
+M2 vout vin 0 0 sky130_fd_pr__nfet_01v8 W=5u L=1u
+
+* Analysis
+.op
+.print dc v(vdd) v(vout) v(vin) i(VDD)
+.end

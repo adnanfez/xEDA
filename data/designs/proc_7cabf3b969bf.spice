@@ -1,0 +1,8 @@
+* Generated netlist for proc_7cabf3b969bf
+* Source: data/designs/uploads/proc_7cabf3b969bf_test_opamp.py
+.include /opt/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice
+* Parameters:
+* gm = 0.0001
+* ibias = 5e-06
+.op
+.end

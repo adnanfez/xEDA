@@ -1,0 +1,6 @@
+* Generated netlist for proc_6cfdf887dd93
+* Source: data/designs/uploads/proc_6cfdf887dd93_smart_vco.py
+.include /opt/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice
+* Parameters:
+.op
+.end

@@ -1,0 +1,8 @@
+* Generated netlist for proc_485545deea76
+* Source: data/designs/uploads/proc_485545deea76_test_bandgap.py
+.include /opt/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice
+* Parameters:
+* vref = 1.2
+* tc = 5e-05
+.op
+.end

@@ -1,0 +1,6 @@
+* Generated netlist for proc_9c4753bfa6de
+* Source: data/designs/uploads/proc_9c4753bfa6de_smart_ldo.py
+.include /opt/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice
+* Parameters:
+.op
+.end

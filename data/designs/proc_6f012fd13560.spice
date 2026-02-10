@@ -1,0 +1,9 @@
+* Generated netlist for proc_6f012fd13560
+* Source: data/designs/uploads/proc_6f012fd13560_test_circuit_v2.py
+.include /opt/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice
+* Parameters:
+* kvco = 30000000.0
+* iref = 1.5e-05
+* vdd = 1.8
+.op
+.end
